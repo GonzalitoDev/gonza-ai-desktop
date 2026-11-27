@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GONZA AI DESKTOP — IA Local y Privada para Windows</title>
+  <meta name="description" content="Descarga gratis GONZA AI DESKTOP para Windows 10 y 11. Inteligencia artificial 100% local con llama.cpp y modelos GGUF, sin API Keys ni internet." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-badge">G</span>
+        <span>GONZA AI DESKTOP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#caracteristicas">Características</a>
+        <a href="#probar">Probar en el Navegador</a>
+        <a href="#descargar">Descargar</a>
+        <a href="/licencia">Licencia de Uso</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">v1.0.0 • Windows 10 / 11 (64-bit) • 100% Offline</span>
+        <h1>Tu propia Inteligencia Artificial en Windows, 100% local y privada</h1>
+        <p>
+          Ejecuta modelos GGUF directamente en tu computadora con <strong>llama.cpp</strong>.
+          Sin API Keys, sin cuentas, sin suscripciones y sin enviar tus conversaciones a servidores externos.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-download="setup">
+            ⬇ Descargar Instalador (GONZA_AI_SETUP.exe)
+          </button>
+          <button class="btn" data-download="portable">
+            📦 Descargar Versión Portable (.ZIP)
+          </button>
+          <a class="btn btn-accent" href="#probar">
+            ⚡ Probar IA en el Navegador
+          </a>
+        </div>
+        <div class="meta-note">
+          Gratuita bajo <a href="/licencia">Licencia de Uso de GONZA AI DESKTOP</a> • Detecta automáticamente tu RAM, CPU y GPU
+        </div>
+      </div>
+    </section>
+
+    <section id="caracteristicas">
+      <div class="container">
+        <h2 class="section-title">Todo lo que incluye GONZA AI DESKTOP</h2>
+        <p class="section-sub">Diseñada en Python + PySide6 + llama.cpp + SQLite para consumir pocos recursos.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🧠 Motor Local llama.cpp</h3>
+            <p>Compatible con modelos GGUF cuantizados (Qwen 2.5, Llama 3.2, Coder). Funciona sin internet y selecciona instrucciones óptimas para tu CPU.</p>
+          </div>
+          <div class="card">
+            <h3>💻 Asistente de Programación</h3>
+            <p>Ayuda real con Python, HTML, CSS, JavaScript, React, SQL y ciberseguridad defensiva, con bloques de código claros.</p>
+          </div>
+          <div class="card">
+            <h3>📄 Lector de Documentos</h3>
+            <p>Adjunta archivos TXT, PDF, DOCX y código fuente para resumir, analizar errores, traducir o generar explicaciones.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Monitor de Hardware</h3>
+            <p>Detecta RAM, procesador, GPU y disco libre. Recomienda el modelo exacto para tu PC y bloquea modelos demasiado grandes.</p>
+          </div>
+          <div class="card">
+            <h3>🎭 6 Personalidades</h3>
+            <p>Asistente General, Programador Experto, Ciberseguridad Defensiva, Tutor Educativo, Redactor Profesional y Traductor.</p>
+          </div>
+          <div class="card">
+            <h3>🔒 Privacidad Total</h3>
+            <p>Historial guardado localmente en SQLite, exportación a Markdown, cero telemetría y botón para borrar todos los datos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="probar">
+      <div class="container">
+        <h2 class="section-title">Prueba GONZA AI directamente en tu navegador</h2>
+        <p class="section-sub">
+          Este probador corre <strong>100% en tu propio navegador</strong> (usando WebGPU / WebAssembly, sin API Keys ni servidores).
+          Para máxima velocidad y modelos más potentes, descarga la app de escritorio para Windows.
+        </p>
+
+        <div class="playground">
+          <div class="pg-top">
+            <div class="pg-controls">
+              <label for="pg-personality">Personalidad:</label>
+              <select id="pg-personality">
+                <option value="Asistente General">Asistente General</option>
+                <option value="Programador Experto">Programador Experto</option>
+                <option value="Ciberseguridad Defensiva">Ciberseguridad Defensiva</option>
+                <option value="Tutor Educativo">Tutor Educativo</option>
+                <option value="Redactor Profesional">Redactor Profesional</option>
+                <option value="Traductor">Traductor</option>
+              </select>
+              <button class="btn" id="btn-load-web-ai" type="button">⚡ Cargar IA Real en Navegador (~350 MB)</button>
+            </div>
+            <span id="pg-status" class="meta-note">Modo Vista Previa listo (sin descargas)</span>
+          </div>
+
+          <div id="pg-chat" class="chat-box">
+            <div class="msg bot">
+              <div class="msg-author">GONZA AI (Probador Web)</div>
+              <div>¡Hola! Puedes probar el chat y las personalidades aquí mismo. Si presionas <b>"Cargar IA Real en Navegador"</b>, ejecutaré un modelo Qwen 2.5 directamente en tu dispositivo sin usar ningún servidor externo.</div>
+            </div>
+          </div>
+
+          <div class="pg-input-row">
+            <input type="file" id="pg-file" accept=".txt,.md,.py,.js,.html,.css,.sql,.json" style="display:none;" />
+            <button class="btn" id="btn-pg-attach" type="button" title="Adjuntar archivo de texto o código">📎</button>
+            <textarea id="pg-input" placeholder="Escribe tu mensaje en español... (Enter para enviar)"></textarea>
+            <button class="btn btn-primary" id="btn-pg-send" type="button">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargar">
+      <div class="container">
+        <h2 class="section-title">Descargar GONZA AI DESKTOP para Windows</h2>
+        <p class="section-sub">Selecciona el instalador completo o la versión portable. Antes de descargar deberás aceptar nuestra Licencia de Uso.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>💿 Instalador Oficial (.EXE)</h3>
+            <p style="margin-bottom:12px;">
+              <strong>GONZA_AI_SETUP.exe</strong> (123.6 MB)<br />
+              Comprueba requisitos, instala en Windows 10/11, crea acceso directo en el Escritorio y Menú Inicio e incluye desinstalador.
+            </p>
+            <button class="btn btn-primary" data-download="setup" style="width:100%; margin-bottom:10px;">
+              ⬇ Descargar GONZA_AI_SETUP.exe
+            </button>
+            <div class="hash-box" id="hash-setup">SHA-256: <span data-hash="setup">Verificando...</span></div>
+          </div>
+
+          <div class="card">
+            <h3>📦 Versión Portable (.ZIP)</h3>
+            <p style="margin-bottom:12px;">
+              <strong>GONZA_AI_DESKTOP_PORTABLE.zip</strong><br />
+              Descomprime y ejecuta sin instalar nada ni modificar el registro de Windows. Ideal para USB.
+            </p>
+            <button class="btn btn-accent" data-download="portable" style="width:100%; margin-bottom:10px;">
+              📦 Descargar Portable (.ZIP)
+            </button>
+            <div class="hash-box" id="hash-portable">SHA-256: <span data-hash="portable">Verificando...</span></div>
+          </div>
+
+          <div class="card">
+            <h3>📋 Requisitos del Equipo</h3>
+            <p>
+              • Windows 10 o Windows 11 (64-bit)<br />
+              • Mínimo 4 GB RAM (8 GB+ recomendado)<br />
+              • 500 MB libres para la app + 1 a 2 GB por modelo GGUF<br />
+              • GPU opcional (funciona en CPU sin AVX2)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="licencia-resumen">
+      <div class="container">
+        <h2 class="section-title">Licencia de Uso Propia</h2>
+        <p class="section-sub">GONZA AI DESKTOP se distribuye bajo la licencia propia de su autor, Gonzalo del Valle (GonzalitoDev).</p>
+        <div class="card">
+          <p style="margin-bottom:14px;">
+            ✓ Uso gratuito para fines personales, educativos y de productividad propia.<br />
+            ✓ Privacidad garantizada: ejecución 100% local, sin telemetría ni cuentas.<br />
+            ✗ Prohibida la reventa comercial, sublicencia o redistribución modificada como oficial sin autorización escrita.
+          </p>
+          <a class="btn" href="/licencia">Leer Licencia de Uso Completa</a>
+          <a class="btn" href="/LICENCIA_GONZA_AI.txt" download>⬇ Descargar LICENCIA_GONZA_AI.txt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      GONZA AI DESKTOP © 2026 Gonzalo del Valle (GonzalitoDev) • <a href="/licencia">Licencia de Uso</a>
+    </div>
+  </footer>
+
+  <!-- Modal de aceptación de licencia antes de descargar -->
+  <div id="license-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Aceptar Licencia de Uso — GONZA AI DESKTOP</h3>
+      <p class="meta-note" style="margin-top:0;">Por favor lee y acepta los términos de uso antes de iniciar la descarga.</p>
+      <div class="license-box" id="modal-license-text">Cargando licencia...</div>
+      <label class="check-row">
+        <input type="checkbox" id="chk-accept-license" />
+        <span>He leído y acepto la Licencia de Uso de GONZA AI DESKTOP (Gonzalo del Valle / GonzalitoDev).</span>
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" id="btn-modal-cancel" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="btn-modal-confirm" type="button" disabled>Aceptar y Descargar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
